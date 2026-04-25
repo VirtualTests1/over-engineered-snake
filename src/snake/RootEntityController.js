@@ -2,6 +2,7 @@ import { shared } from '../core/shared';
 import { Color } from '../framework/Color';
 import { EntityController } from '../framework/EntityController';
 import { htmlManager } from './htmlManager';
+import { ObstaclesEntityController } from './ObstaclesEntityController';
 import { PowersEntityController } from './PowersEntityController';
 import { SnakeEntityController } from './SnakeEntityController';
 
@@ -13,6 +14,10 @@ RootEntityController.prototype.loadEntity = function () {
   this.entity.frame.height = worldFrame.height;
   this.entity.bgColor = Color.bgColor;
 
+  this.obstaclesEntityController = new ObstaclesEntityController();
+  this.childEntityControllers.push(this.obstaclesEntityController);
+  this.entity.subEntities.push(this.obstaclesEntityController.entity);
+
   this.powerEntityController = new PowersEntityController();
   this.childEntityControllers.push(this.powerEntityController);
   this.entity.subEntities.push(this.powerEntityController.entity);
@@ -23,12 +28,16 @@ RootEntityController.prototype.loadEntity = function () {
 };
 
 RootEntityController.prototype.didKeyDown = function (key) {
-  // Pass user kbd inputs to snake controller to change direction of snake accordingly
   this.snakeEntityController.didKeyDown(key);
+};
+
+RootEntityController.prototype.setObstacleCount = function (count) {
+  this.obstaclesEntityController.setObstacleCount(count);
 };
 
 RootEntityController.prototype.update = function () {
   if (!shared.engine.paused) {
+    this.obstaclesEntityController.update();
     this.snakeEntityController.update();
     this.powerEntityController.update();
   }
