@@ -60,6 +60,12 @@ Engine.prototype.gameOver = function () {
   this.didGameOver = true;
 };
 
+Engine.prototype.setFPS = function (fps) {
+  console.info(`[engine] fps set to ${fps}`);
+  this.fps = fps;
+  this.fpsInterval = 1000 / this.fps;
+};
+
 Engine.prototype.reset = function () {
   console.assert(this.paused, 'Engine should be paused first to rest');
   console.info('[engine] reset');
@@ -97,8 +103,6 @@ Engine.prototype._tick = function () {
   if (this.shouldPause) {
     this.shouldPause = false;
     this.paused = true;
-
-    this.rootEntityController.update();
   }
 
   // Clear the whole canvas first
