@@ -25,11 +25,27 @@
         <div class="sidebar-section">
           <div class="sidebar-title font">background</div>
           <div class="sidebar-content">
-            <div class="color-picker">
-              <div class="color-option" data-color="#2b0719" title="Dark Purple"></div>
-              <div class="color-option" data-color="#0a192f" title="Dark Blue"></div>
-              <div class="color-option" data-color="#1a1a2e" title="Dark Indigo"></div>
-              <div class="color-option" data-color="#1b263b" title="Dark Slate"></div>
+            <div class="hsb-color-picker">
+              <div class="hsb-square" id="hsb-square">
+                <div class="hsb-white-gradient"></div>
+                <div class="hsb-black-gradient"></div>
+                <div class="hsb-cursor" id="hsb-cursor"></div>
+              </div>
+              <div class="hue-slider-container">
+                <div class="hue-slider" id="hue-slider">
+                  <div class="hue-thumb" id="hue-thumb"></div>
+                </div>
+              </div>
+              <div class="color-preview-container">
+                <div class="color-preview" id="color-preview"></div>
+                <input
+                  type="text"
+                  id="hex-input"
+                  class="hex-input font"
+                  value="#2b0719"
+                  maxlength="7"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -37,17 +53,15 @@
         <div class="sidebar-section">
           <div class="sidebar-title font">obstacles</div>
           <div class="sidebar-content">
-            <div class="slider-container">
-              <span class="font">difficulty</span>
+            <div class="input-container">
+              <span class="font">count</span>
               <input
-                type="range"
-                id="obstacle-slider"
+                type="number"
+                id="obstacle-input"
                 min="0"
-                max="5"
                 value="0"
-                class="pixel-slider"
+                class="pixel-input font"
               />
-              <span class="font" id="obstacle-value">0</span>
             </div>
           </div>
         </div>
@@ -55,17 +69,15 @@
         <div class="sidebar-section">
           <div class="sidebar-title font">speed</div>
           <div class="sidebar-content">
-            <div class="slider-container">
-              <span class="font">slow</span>
+            <div class="input-container">
+              <span class="font">fps</span>
               <input
-                type="range"
-                id="speed-slider"
-                min="5"
-                max="20"
+                type="number"
+                id="speed-input"
+                min="1"
                 value="10"
-                class="pixel-slider"
+                class="pixel-input font"
               />
-              <span class="font">fast</span>
             </div>
           </div>
         </div>
@@ -90,8 +102,7 @@
           </div>
 
           <!-- Game Score -->
-          <div class="font" id="game-dash-highscore">HI 0</div>
-          <div class="font" id="game-dash-score">0</div>
+          <div class="font" id="game-dash-scores">HI 0 0</div>
         </div>
 
         <div class="game-canvas-container">

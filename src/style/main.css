@@ -26,7 +26,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: 200px;
+  width: 220px;
   padding: 15px;
   border: 4px solid #f7f7f9;
   background-color: rgba(0, 0, 0, 0.3);
@@ -72,91 +72,157 @@ body {
   color: #f7f7f9;
 }
 
-.color-picker {
+.hsb-color-picker {
   display: flex;
-  flex-direction: row;
-  gap: 8px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.color-option {
+.hsb-square {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  border: 3px solid #f7f7f9;
+  cursor: crosshair;
+  image-rendering: pixelated;
+}
+
+.hsb-white-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, #fff, transparent);
+  pointer-events: none;
+}
+
+.hsb-black-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, #000);
+  pointer-events: none;
+}
+
+.hsb-cursor {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #f7f7f9;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 0 0 1px #000, inset 0 0 0 1px rgba(0,0,0,0.3);
+  top: 50%;
+  left: 50%;
+}
+
+.hue-slider-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hue-slider {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  border: 3px solid #f7f7f9;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #ff0000 0%,
+    #ffff00 17%,
+    #00ff00 33%,
+    #00ffff 50%,
+    #0000ff 67%,
+    #ff00ff 83%,
+    #ff0000 100%
+  );
+  image-rendering: pixelated;
+}
+
+.hue-thumb {
+  position: absolute;
+  width: 8px;
+  height: 24px;
+  background: #f7f7f9;
+  border: 2px solid #eacc81;
+  transform: translateX(-50%);
+  pointer-events: none;
+  top: -4px;
+  left: 0%;
+}
+
+.color-preview-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.color-preview {
   width: 30px;
   height: 30px;
   border: 3px solid #f7f7f9;
-  cursor: pointer;
-  transition: transform 0.1s;
-}
-
-.color-option:hover {
-  transform: scale(1.1);
-}
-
-.color-option[data-color="#2b0719"] {
   background-color: #2b0719;
 }
 
-.color-option[data-color="#0a192f"] {
-  background-color: #0a192f;
+.hex-input {
+  flex: 1;
+  height: 30px;
+  font-size: 12px;
+  padding: 2px 8px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 3px solid #f7f7f9;
+  color: #eacc81;
+  text-align: center;
+  font-family: 'Silkscreen', cursive;
+  text-transform: uppercase;
+  outline: none;
 }
 
-.color-option[data-color="#1a1a2e"] {
-  background-color: #1a1a2e;
+.hex-input:focus {
+  border-color: #eacc81;
 }
 
-.color-option[data-color="#1b263b"] {
-  background-color: #1b263b;
-}
-
-.slider-container {
+.input-container {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
 
-.slider-container span {
+.input-container span {
   font-size: 12px;
   color: #f7f7f9;
 }
 
-.slider-container input[type="range"] {
+.pixel-input {
   width: 100%;
-  height: 20px;
+  height: 36px;
+  font-size: 14px;
+  padding: 2px 8px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 3px solid #f7f7f9;
+  color: #eacc81;
+  text-align: center;
+  font-family: 'Silkscreen', cursive;
+  outline: none;
+  box-sizing: border-box;
+  -moz-appearance: textfield;
+}
+
+.pixel-input::-webkit-outer-spin-button,
+.pixel-input::-webkit-inner-spin-button {
   -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
+  margin: 0;
 }
 
-.slider-container input[type="range"]::-webkit-slider-track {
-  height: 8px;
-  background: #f7f7f9;
-  border: 2px solid #eacc81;
-}
-
-.slider-container input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 16px;
-  height: 24px;
-  background: #eacc81;
-  border: 2px solid #f7f7f9;
-  margin-top: -10px;
-  cursor: pointer;
-}
-
-.slider-container input[type="range"]::-moz-range-track {
-  height: 8px;
-  background: #f7f7f9;
-  border: 2px solid #eacc81;
-}
-
-.slider-container input[type="range"]::-moz-range-thumb {
-  width: 16px;
-  height: 24px;
-  background: #eacc81;
-  border: 2px solid #f7f7f9;
-  cursor: pointer;
-  border-radius: 0;
+.pixel-input:focus {
+  border-color: #eacc81;
 }
 
 .game-area {
@@ -210,10 +276,12 @@ body {
   font-size: 16px;
 }
 
-#game-dash-highscore {
-  color: #eacc81;
+#game-dash-scores {
+  color: #f7f7f9;
+  font-size: 16px;
 }
 
-#game-dash-score {
-  color: #f7f7f9;
+#game-dash-scores::before {
+  content: 'HI ';
+  color: #eacc81;
 }
