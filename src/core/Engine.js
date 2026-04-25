@@ -19,6 +19,9 @@ export class Engine {
 
   /** Whether the engine is paused */
   paused = false;
+
+  /** Callback when engine initialization is complete */
+  onInitialized = null;
 }
 
 Engine.prototype.initialize = function () {
@@ -36,6 +39,11 @@ Engine.prototype.initialize = function () {
 
   // Initial draw, next draw will be after update
   this.rootEntityController.entity.draw();
+
+  // Call initialization callback if set
+  if (this.onInitialized) {
+    this.onInitialized();
+  }
 };
 
 Engine.prototype.pause = function () {
@@ -58,6 +66,12 @@ Engine.prototype.play = function () {
 Engine.prototype.gameOver = function () {
   console.info('[engine] game over');
   this.didGameOver = true;
+};
+
+Engine.prototype.setFPS = function (fps) {
+  console.info(`[engine] fps set to ${fps}`);
+  this.fps = fps;
+  this.fpsInterval = 1000 / this.fps;
 };
 
 Engine.prototype.reset = function () {
@@ -97,8 +111,6 @@ Engine.prototype._tick = function () {
   if (this.shouldPause) {
     this.shouldPause = false;
     this.paused = true;
-
-    this.rootEntityController.update();
   }
 
   // Clear the whole canvas first
