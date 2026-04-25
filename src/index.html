@@ -7,32 +7,108 @@
   </head>
   <body>
     <div class="container">
-      <div class="game-dash-container">
-        <div class="game-dash-instructions-container">
-          <!-- Game Status -->
-          <div class="font" id="game-dash-status-paused" hidden>paused</div>
-          <div class="font" id="game-dash-status-game-over" hidden>
-            game over
-          </div>
-
-          <!-- Game Instructions  -->
-          <div class="font" id="game-dash-instructions-start-game">
-            <code>space bar</code> to start game
-          </div>
-          <div class="font" id="game-dash-instructions-play-game" hidden>
-            <code>w</code>, <code>a</code>, <code>s</code>, <code>d</code> to
-            move
+      <div class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-title font">controls</div>
+          <div class="sidebar-content">
+            <div class="control-item">
+              <code class="font">space</code>
+              <span class="font">start/pause</span>
+            </div>
+            <div class="control-item">
+              <code class="font">w a s d</code>
+              <span class="font">move</span>
+            </div>
           </div>
         </div>
 
-        <!-- Game Score -->
-        <div class="font" id="game-dash-highscore">HI 0</div>
-        <div class="font" id="game-dash-score">0</div>
+        <div class="sidebar-section">
+          <div class="sidebar-title font">background</div>
+          <div class="sidebar-content">
+            <div class="hsb-color-picker">
+              <div class="hsb-square" id="hsb-square">
+                <div class="hsb-white-gradient"></div>
+                <div class="hsb-black-gradient"></div>
+                <div class="hsb-cursor" id="hsb-cursor"></div>
+              </div>
+              <div class="hue-slider-container">
+                <div class="hue-slider" id="hue-slider">
+                  <div class="hue-thumb" id="hue-thumb"></div>
+                </div>
+              </div>
+              <div class="color-preview-container">
+                <div class="color-preview" id="color-preview"></div>
+                <input
+                  type="text"
+                  id="hex-input"
+                  class="hex-input font"
+                  value="#2b0719"
+                  maxlength="7"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-title font">obstacles</div>
+          <div class="sidebar-content">
+            <div class="input-container">
+              <span class="font">count</span>
+              <input
+                type="number"
+                id="obstacle-input"
+                min="0"
+                value="0"
+                class="pixel-input font"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-title font">speed</div>
+          <div class="sidebar-content">
+            <div class="input-container">
+              <span class="font">fps</span>
+              <input
+                type="number"
+                id="speed-input"
+                min="1"
+                value="10"
+                class="pixel-input font"
+              />
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="game-canvas-container">
-        <!-- THE GAME -->
-        <canvas width="700" height="500" id="game-root"></canvas>
+      <div class="game-area">
+        <div class="game-dash-container">
+          <div class="game-dash-instructions-container">
+            <!-- Game Status -->
+            <div class="font" id="game-dash-status-paused" hidden>paused</div>
+            <div class="font" id="game-dash-status-game-over" hidden>
+              game over
+            </div>
+
+            <!-- Game Instructions  -->
+            <div class="font" id="game-dash-instructions-start-game">
+              press <code>space</code>
+            </div>
+            <div class="font" id="game-dash-instructions-play-game" hidden>
+              use <code>w</code> <code>a</code> <code>s</code> <code>d</code>
+            </div>
+          </div>
+
+          <!-- Game Score -->
+          <div class="font" id="game-dash-scores">HI 0 0</div>
+        </div>
+
+        <div class="game-canvas-container">
+          <!-- THE GAME -->
+          <canvas width="700" height="500" id="game-root"></canvas>
+        </div>
       </div>
     </div>
 
