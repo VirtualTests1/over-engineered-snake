@@ -19,6 +19,9 @@ export class Engine {
 
   /** Whether the engine is paused */
   paused = false;
+
+  /** Callback when engine initialization is complete */
+  onInitialized = null;
 }
 
 Engine.prototype.initialize = function () {
@@ -36,6 +39,11 @@ Engine.prototype.initialize = function () {
 
   // Initial draw, next draw will be after update
   this.rootEntityController.entity.draw();
+
+  // Call initialization callback if set
+  if (this.onInitialized) {
+    this.onInitialized();
+  }
 };
 
 Engine.prototype.pause = function () {

@@ -5,6 +5,7 @@
   margin: 0;
   font-size: x-large;
   font-family: 'Silkscreen', cursive;
+  box-sizing: border-box;
 }
 
 body {

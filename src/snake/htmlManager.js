@@ -2,6 +2,18 @@ import { shared } from '../core/shared';
 import { scoreManager } from './scoreManager';
 import { Color } from '../framework/Color';
 
+const STORAGE_KEYS = {
+  BG_COLOR: 'snake_bgColor',
+  OBSTACLE_COUNT: 'snake_obstacleCount',
+  FPS: 'snake_fps',
+};
+
+const DEFAULT_SETTINGS = {
+  bgColor: '#2b0719',
+  obstacleCount: 0,
+  fps: 10,
+};
+
 class HTMLManager {}
 
 HTMLManager.prototype.initialize = function () {
@@ -33,9 +45,72 @@ HTMLManager.prototype.initialize = function () {
   this.isDraggingSquare = false;
   this.isDraggingHue = false;
 
+  this._loadSettingsFromStorage();
   this._setupEventListeners();
   this._initializeColorPicker();
   this._updateColors();
+};
+
+HTMLManager.prototype._loadSettingsFromStorage = function () {
+  try {
+    const savedBgColor = localStorage.getItem(STORAGE_KEYS.BG_COLOR);
+    const savedObstacleCount = localStorage.getItem(STORAGE_KEYS.OBSTACLE_COUNT);
+    const savedFps = localStorage.getItem(STORAGE_KEYS.FPS);
+
+    if (savedBgColor !== null && this._isValidHex(savedBgColor)) {
+      Color.bgColor = savedBgColor;
+    } else {
+      Color.bgColor = DEFAULT_SETTINGS.bgColor;
+    }
+
+    if (savedObstacleCount !== null) {
+      const count = parseInt(savedObstacleCount);
+      if (!isNaN(count) && count >= 0) {
+        if (this.obstacleInput) {
+          this.obstacleInput.value = count;
+        }
+      }
+    } else {
+      if (this.obstacleInput) {
+        this.obstacleInput.value = DEFAULT_SETTINGS.obstacleCount;
+      }
+    }
+
+    if (savedFps !== null) {
+      const fps = parseInt(savedFps);
+      if (!isNaN(fps) && fps >= 1) {
+        if (this.speedInput) {
+          this.speedInput.value = fps;
+        }
+      }
+    } else {
+      if (this.speedInput) {
+        this.speedInput.value = DEFAULT_SETTINGS.fps;
+      }
+    }
+  } catch (e) {
+    console.warn('Failed to load settings from storage:', e);
+  }
+};
+
+HTMLManager.prototype._saveSettingToStorage = function (key, value) {
+  try {
+    localStorage.setItem(key, value.toString());
+  } catch (e) {
+    console.warn('Failed to save setting to storage:', e);
+  }
+};
+
+HTMLManager.prototype.applySettingsToGame = function () {
+  if (shared.engine) {
+    const fps = parseInt(this.speedInput?.value) || DEFAULT_SETTINGS.fps;
+    shared.engine.setFPS(fps);
+  }
+
+  if (shared.engine && shared.engine.rootEntityController) {
+    const obstacleCount = parseInt(this.obstacleInput?.value) || DEFAULT_SETTINGS.obstacleCount;
+    shared.engine.rootEntityController.setObstacleCount(obstacleCount);
+  }
 };
 
 HTMLManager.prototype._setupEventListeners = function () {
@@ -47,6 +122,7 @@ HTMLManager.prototype._setupEventListeners = function () {
         event.target.value = 0;
       }
       this._setObstacleCount(value);
+      this._saveSettingToStorage(STORAGE_KEYS.OBSTACLE_COUNT, value);
     });
 
     this.obstacleInput.addEventListener('blur', (event) => {
@@ -66,6 +142,7 @@ HTMLManager.prototype._setupEventListeners = function () {
         event.target.value = 1;
       }
       this._setGameSpeed(value);
+      this._saveSettingToStorage(STORAGE_KEYS.FPS, value);
     });
 
     this.speedInput.addEventListener('blur', (event) => {
@@ -137,7 +214,7 @@ HTMLManager.prototype._setupEventListeners = function () {
 };
 
 HTMLManager.prototype._initializeColorPicker = function () {
-  const initialHex = Color.bgColor || '#2b0719';
+  const initialHex = Color.bgColor || DEFAULT_SETTINGS.bgColor;
   this._setBackgroundColorFromHex(initialHex);
 };
 
@@ -200,6 +277,7 @@ HTMLManager.prototype._updateBackgroundColor = function () {
 
   Color.bgColor = hex;
   this._updateColors();
+  this._saveSettingToStorage(STORAGE_KEYS.BG_COLOR, hex);
 
   if (this.colorPreview) {
     this.colorPreview.style.backgroundColor = hex;

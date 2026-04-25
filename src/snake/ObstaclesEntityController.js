@@ -5,6 +5,7 @@ import { EntityController } from '../framework/EntityController';
 import { makeFrame } from '../framework/Frame';
 import { SNAKE_ENTITY_TYPE } from './SnakeEntityController';
 import { randomNumber } from './util';
+import { scoreManager } from './scoreManager';
 
 export const OBSTACLE_ENTITY_TYPE = 'OBSTACLE_ENTITY_TYPE';
 const OBSTACLE_ENTITY_SIZE = 10;
@@ -76,5 +77,6 @@ ObstaclesEntityController.prototype._obstacleEntityDidCollide = function (entity
   if (entity.type === SNAKE_ENTITY_TYPE) {
     shared.engine.pause();
     shared.engine.gameOver();
+    scoreManager.resetCurrentScore();
   }
 };
